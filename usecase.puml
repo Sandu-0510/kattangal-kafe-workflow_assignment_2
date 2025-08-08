@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+
+actor Waiter
+actor "Kitchen Staff" as KitchenStaff
+
+rectangle "Kattangal Kafe Workflow System" {
+    (Create Order) as CO
+    (Finalize Order & Generate KOT) as FG
+    (View KOT Queue) as VQ
+    (Start Preparation) as SP
+    (Mark Ready for Serving) as MRS
+    (Serve Order) as SO
+
+    Waiter --> CO
+    Waiter --> FG
+    FG --> VQ : "KOT sent"
+    KitchenStaff --> VQ
+    KitchenStaff --> SP
+    SP --> MRS
+    MRS --> SO : "Notify Waiter"
+    Waiter --> SO
+}
+@enduml

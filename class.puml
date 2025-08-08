@@ -1,0 +1,65 @@
+@startuml
+' ================= Enums =================
+enum OrderStatus {
+    OPEN
+    CONFIRMED
+}
+
+enum KOTStatus {
+    QUEUED
+    IN_PROGRESS
+    READY_FOR_SERVING
+    SERVED
+}
+
+' ================= Classes =================
+class MenuItem {
+    - name: String
+    - price: double
+    + MenuItem(name: String, price: double)
+    + getName(): String
+    + getPrice(): double
+}
+
+class OrderItem {
+    - menuItem: MenuItem
+    - quantity: int
+    + OrderItem(menuItem: MenuItem, quantity: int)
+    + getMenuItem(): MenuItem
+    + getQuantity(): int
+}
+
+class Order {
+    - items: List<OrderItem>
+    - status: OrderStatus
+    + Order()
+    + addItem(item: MenuItem, quantity: int)
+    + calculateTotal(): double
+    + finalizeOrder(): KitchenOrderTicket
+    + getStatus(): OrderStatus
+}
+
+class KitchenOrderTicket {
+    - items: List<OrderItem>
+    - status: KOTStatus
+    + KitchenOrderTicket(items: List<OrderItem>)
+    + startPreparation()
+    + markAsReady()
+    + markAsServed()
+    + getStatus(): KOTStatus
+}
+
+class KitchenManager {
+    - kotList: List<KitchenOrderTicket>
+    + KitchenManager()
+    + addKOT(kot: KitchenOrderTicket)
+    + getReadyToServeKOTs(): List<KitchenOrderTicket>
+}
+
+' ================= Relationships =================
+Order "1" o-- "*" OrderItem
+OrderItem "*" --> "1" MenuItem
+Order "1" --> "0..1" KitchenOrderTicket : generates
+KitchenOrderTicket "1" --> "1" Order : belongs to
+KitchenManager "1" o-- "*" KitchenOrderTicket
+@enduml
